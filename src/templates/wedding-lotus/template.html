@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{coupleNames}} - Wedding Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="invitation-card">
+    <header class="hero">
+      <div class="ornament">&#10022; &#10047; &#10022;</div>
+      <p class="subtitle">{{inviteHeading}}</p>
+      <h1 class="couple-names">{{coupleNames}}</h1>
+      <p class="wedding-date">{{weddingDate}}</p>
+    </header>
+
+    <section class="cover-section">
+      <div class="photo-frame">
+        <img src="{{coverPhoto}}" alt="{{coupleNames}}" class="cover-photo" />
+      </div>
+    </section>
+
+    <section class="message-section">
+      <p class="invite-message">{{inviteMessage}}</p>
+    </section>
+
+    <section class="countdown-section" id="countdown" data-target-date="{{eventDateISO}}">
+      <div class="time-box">
+        <span id="days">00</span>
+        <small>Days</small>
+      </div>
+      <div class="time-box">
+        <span id="hours">00</span>
+        <small>Hours</small>
+      </div>
+      <div class="time-box">
+        <span id="minutes">00</span>
+        <small>Minutes</small>
+      </div>
+      <div class="time-box">
+        <span id="seconds">00</span>
+        <small>Seconds</small>
+      </div>
+    </section>
+
+    <section class="details-section">
+      <div class="detail-card">
+        <h3>Ceremony &amp; Reception</h3>
+        <p class="detail-highlight">{{venueName}}</p>
+        <p>{{venueAddress}}</p>
+        <p class="detail-time">{{eventTime}}</p>
+      </div>
+      <div class="detail-card">
+        <h3>Dress Code</h3>
+        <p>{{dressCode}}</p>
+      </div>
+    </section>
+
+    <footer class="footer-section">
+      <p class="rsvp-note">{{rsvpNote}}</p>
+      <div class="ornament">&#10047;</div>
+    </footer>
+  </div>
+</body>
+</html>

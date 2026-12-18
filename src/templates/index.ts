@@ -19,12 +19,19 @@ import { birthdayChampagneTemplate } from './birthday-champagne';
 import { celebrationGardenTemplate } from './celebration-garden';
 import { corporateGalaTemplate } from './corporate-gala';
 import { weddingIvoryGoldTemplate } from './wedding-ivory-gold';
+import { weddingLotusTemplate } from './wedding-lotus';
+
+  
+
 
 export const INVITATION_TEMPLATES: InvitationTemplate[] = [
   weddingIvoryGoldTemplate,
   birthdayChampagneTemplate,
   celebrationGardenTemplate,
   corporateGalaTemplate,
+  weddingLotusTemplate
+  
+ 
 ];
 
 /**
