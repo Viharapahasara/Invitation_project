@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+/* ============================================================================
+   ATELIER INVITE — DESIGN SYSTEM TOKENS
+   Palette: Warm Ivory Canvas (#FAF7F2), Soft Parchment (#F2ECE1),
+   Deep Charcoal Ink (#1C1917), Brushed Antique Gold Accent (#9A6E2B).
+   ============================================================================ */
+:root {
+  --bg-canvas: #faf7f2;
+  --bg-surface: #f2ece1;
+  --bg-card: #ffffff;
+  --text-ink: #1c1917;
+  --text-muted: #6b635b;
+  --accent-gold: #9a6e2b;
+  --accent-gold-hover: #7d571e;
+  --border-hairline: rgba(28, 25, 23, 0.11);
+}
+
+@layer base {
+  html {
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--text-ink);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: "Cormorant Garamond", Georgia, serif;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}

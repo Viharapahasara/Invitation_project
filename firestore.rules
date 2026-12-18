@@ -1,0 +1,219 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global safety net: deny all access by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ========================================================================
+    // Global Hardened Helpers
+    // ========================================================================
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string
+        && id.size() >= 1
+        && id.size() <= 128
+        && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    // ========================================================================
+    // Entity Validation Blueprints
+    // ========================================================================
+    function isValidUser(data) {
+      return data.keys().hasAll(['uid', 'displayName', 'email', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'displayName', 'email', 'createdAt', 'updatedAt'])
+        && data.uid is string
+        && data.uid.size() >= 1
+        && data.uid.size() <= 128
+        && data.uid == request.auth.uid
+        && data.uid.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.displayName is string
+        && data.displayName.size() >= 1
+        && data.displayName.size() <= 120
+        && data.email is string
+        && data.email.size() <= 160
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidInvitation(data) {
+      return data.keys().hasAll([
+          'ownerId',
+          'ownerName',
+          'orderCode',
+          'templateId',
+          'templateTitle',
+          'price',
+          'canAccess',
+          'details',
+          'images',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId',
+          'ownerName',
+          'orderCode',
+          'templateId',
+          'templateTitle',
+          'price',
+          'canAccess',
+          'details',
+          'images',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.ownerId is string
+        && data.ownerId.size() >= 1
+        && data.ownerId.size() <= 128
+        && data.ownerId == request.auth.uid
+        && data.ownerId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.ownerName is string
+        && data.ownerName.size() >= 1
+        && data.ownerName.size() <= 120
+        && data.orderCode is string
+        && data.orderCode.size() >= 4
+        && data.orderCode.size() <= 24
+        && data.orderCode.matches('^INV-[0-9]{4,10}$')
+        && data.templateId is string
+        && data.templateId.size() >= 1
+        && data.templateId.size() <= 80
+        && data.templateId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.templateTitle is string
+        && data.templateTitle.size() >= 1
+        && data.templateTitle.size() <= 120
+        && data.price is number
+        && data.price >= 0
+        && data.price <= 1000000
+        && data.canAccess is bool
+        && data.details is map
+        && data.details.keys().size() <= 30
+        && data.images is map
+        && data.images.keys().size() <= 10
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidRsvp(data) {
+      return data.keys().hasAll(['guestName', 'guestCount', 'message', 'createdAt'])
+        && data.keys().hasOnly(['guestName', 'guestCount', 'message', 'createdAt'])
+        && data.guestName is string
+        && data.guestName.size() >= 1
+        && data.guestName.size() <= 100
+        && data.guestCount is number
+        && data.guestCount >= 1
+        && data.guestCount <= 20
+        && data.message is string
+        && data.message.size() <= 300
+        && data.createdAt is timestamp;
+    }
+
+    // ========================================================================
+    // Collection: /users/{userId}
+    // ========================================================================
+    match /users/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && request.auth.uid == userId;
+      allow list: if false;
+
+      allow create: if isVerifiedUser()
+        && isValidId(userId)
+        && request.auth.uid == userId
+        && isValidUser(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedUser()
+        && isValidId(userId)
+        && request.auth.uid == userId
+        && isValidUser(incoming())
+        && incoming().uid == existing().uid
+        && incoming().email == existing().email
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'updatedAt']);
+
+      allow delete: if false;
+    }
+
+    // ========================================================================
+    // Collection: /invitations/{invitationId}
+    // ========================================================================
+    match /invitations/{invitationId} {
+      // Public guests can view a single invitation ONLY once `canAccess` is true;
+      // owners can always view their own pending orders.
+      allow get: if isValidId(invitationId)
+        && (resource.data.canAccess == true || (isSignedIn() && resource.data.ownerId == request.auth.uid));
+
+      // Owners can query only their own invitations
+      allow list: if isSignedIn() && resource.data.ownerId == request.auth.uid;
+
+      // New orders always start with `canAccess: false`
+      allow create: if isVerifiedUser()
+        && isValidId(invitationId)
+        && isValidInvitation(incoming())
+        && incoming().canAccess == false
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      // Owners can update only `details`, `images`, and `updatedAt`; `canAccess` is locked
+      allow update: if isVerifiedUser()
+        && isValidId(invitationId)
+        && isValidInvitation(incoming())
+        && existing().ownerId == request.auth.uid
+        && incoming().ownerId == existing().ownerId
+        && incoming().ownerName == existing().ownerName
+        && incoming().orderCode == existing().orderCode
+        && incoming().templateId == existing().templateId
+        && incoming().templateTitle == existing().templateTitle
+        && incoming().price == existing().price
+        && incoming().canAccess == existing().canAccess
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['details', 'images', 'updatedAt']);
+
+      allow delete: if false;
+
+      // Subcollection: /invitations/{invitationId}/rsvps/{rsvpId}
+      // Master Gate: reads require parent owner; creates require active parent (`canAccess == true`)
+      match /rsvps/{rsvpId} {
+        allow get: if isSignedIn()
+          && isValidId(invitationId)
+          && isValidId(rsvpId)
+          && get(/databases/$(database)/documents/invitations/$(invitationId)).data.ownerId == request.auth.uid;
+
+        allow list: if isSignedIn()
+          && isValidId(invitationId)
+          && get(/databases/$(database)/documents/invitations/$(invitationId)).data.ownerId == request.auth.uid;
+
+        allow create: if isValidId(invitationId)
+          && isValidId(rsvpId)
+          && isValidRsvp(incoming())
+          && incoming().createdAt == request.time
+          && get(/databases/$(database)/documents/invitations/$(invitationId)).data.canAccess == true;
+
+        allow update: if false;
+
+        allow delete: if isSignedIn()
+          && isValidId(invitationId)
+          && isValidId(rsvpId)
+          && get(/databases/$(database)/documents/invitations/$(invitationId)).data.ownerId == request.auth.uid;
+      }
+    }
+  }
+}

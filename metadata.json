@@ -1,0 +1,6 @@
+{
+  "name": "Atelier Invite",
+  "description": "Curated digital invitation marketplace and customization studio with modular HTML, CSS, and JS templates.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

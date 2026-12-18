@@ -1,0 +1,40 @@
+<!--
+  TEMPLATE: Founders' Executive Gala
+  Placeholders: {{organizationName}}, {{galaTitle}}, {{invitationCopy}},
+  {{eventDate}}, {{eventTime}}, {{venueName}}, {{attire}}, {{galaPhoto}}
+-->
+<div class="gala-shell">
+  <div class="gala-frame">
+    <div class="gala-top-bar">
+      <span class="org-name">{{organizationName}}</span>
+    </div>
+
+    <div class="gala-image-wrap">
+      <img src="{{galaPhoto}}" alt="{{galaTitle}}" class="gala-image" />
+    </div>
+
+    <div class="gala-body">
+      <h1 class="gala-title">{{galaTitle}}</h1>
+      <p class="gala-copy">{{invitationCopy}}</p>
+
+      <div class="gala-details">
+        <div class="gala-row">
+          <span>Date</span>
+          <strong>{{eventDate}}</strong>
+        </div>
+        <div class="gala-row">
+          <span>Time</span>
+          <strong>{{eventTime}}</strong>
+        </div>
+        <div class="gala-row">
+          <span>Venue</span>
+          <strong>{{venueName}}</strong>
+        </div>
+        <div class="gala-row">
+          <span>Attire</span>
+          <strong>{{attire}}</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,113 @@
+/* Styles for Founders' Executive Gala */
+.gala-shell {
+  min-height: 100vh;
+  background: #141210;
+  color: #f5f0e6;
+  font-family: "Plus Jakarta Sans", "Noto Sans Sinhala", sans-serif;
+  padding: 28px 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.gala-frame {
+  max-width: 600px;
+  width: 100%;
+  border: 1px solid #8c6b32;
+  background: #1b1815;
+}
+
+.gala-top-bar {
+  padding: 16px 24px;
+  border-bottom: 1px solid rgba(140, 107, 50, 0.35);
+  text-align: center;
+}
+
+.org-name {
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #d1b06b;
+}
+
+.gala-image-wrap {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+
+.gala-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.gala-body {
+  padding: 32px 28px;
+  text-align: center;
+}
+
+.gala-title {
+  font-family: "Cormorant Garamond", "Noto Sans Sinhala", serif;
+  font-size: clamp(1.9rem, 5vw, 2.7rem);
+  font-weight: 600;
+  margin: 0 0 12px;
+  color: #f5f0e6;
+}
+
+.gala-copy {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #c2b9ad;
+  margin: 0 0 24px;
+}
+
+.gala-details {
+  border-top: 1px solid rgba(140, 107, 50, 0.35);
+  border-bottom: 1px solid rgba(140, 107, 50, 0.35);
+  margin-bottom: 24px;
+}
+
+.gala-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 4px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 14px;
+  text-align: right;
+}
+
+.gala-row:last-child {
+  border-bottom: none;
+}
+
+.gala-row span {
+  color: #d1b06b;
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-align: left;
+}
+
+.gala-btn {
+  background: #d1b06b;
+  color: #141210;
+  border: none;
+  padding: 12px 28px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.gala-btn:hover {
+  background: #bfa05a;
+}
+
+.gala-feedback {
+  min-height: 18px;
+  margin: 12px 0 0;
+  font-size: 13px;
+  color: #d1b06b;
+}

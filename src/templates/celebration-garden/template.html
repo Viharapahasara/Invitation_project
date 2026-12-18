@@ -1,0 +1,36 @@
+<!--
+  TEMPLATE: Botanical Garden Soirée
+  Placeholders: {{occasionTag}}, {{eventTitle}}, {{welcomeMessage}},
+  {{eventDate}}, {{eventTime}}, {{venueName}}, {{gardenPhoto}}
+-->
+<div class="garden-page">
+  <section class="garden-card">
+    <div class="garden-header">
+      <p class="garden-tag">{{occasionTag}}</p>
+      <h1 class="garden-title">{{eventTitle}}</h1>
+    </div>
+
+    <div class="garden-photo-box">
+      <img src="{{gardenPhoto}}" alt="{{eventTitle}}" class="garden-photo" />
+    </div>
+
+    <div class="garden-body">
+      <p class="garden-message">{{welcomeMessage}}</p>
+
+      <div class="garden-info-row">
+        <div>
+          <span class="info-label">Date</span>
+          <p class="info-val">{{eventDate}}</p>
+        </div>
+        <div>
+          <span class="info-label">Time</span>
+          <p class="info-val">{{eventTime}}</p>
+        </div>
+        <div>
+          <span class="info-label">Location</span>
+          <p class="info-val">{{venueName}}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

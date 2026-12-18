@@ -1,0 +1,39 @@
+<!--
+  TEMPLATE: Champagne Milestone Birthday
+  Placeholders: {{milestoneLabel}}, {{honoreeName}}, {{subtitle}}, {{eventDate}},
+  {{eventTime}}, {{venueName}}, {{dressCode}}, {{hostNote}}, {{portraitPhoto}}
+-->
+<div class="bday-wrapper">
+  <article class="bday-card">
+    <div class="bday-media">
+      <img src="{{portraitPhoto}}" alt="{{honoreeName}}" class="bday-img" />
+    </div>
+
+    <div class="bday-content">
+      <span class="bday-milestone">{{milestoneLabel}}</span>
+      <h1 class="bday-title">{{honoreeName}}</h1>
+      <p class="bday-subtitle">{{subtitle}}</p>
+
+      <div class="bday-meta-grid">
+        <div>
+          <span class="meta-key">Date</span>
+          <strong class="meta-val">{{eventDate}}</strong>
+        </div>
+        <div>
+          <span class="meta-key">Time</span>
+          <strong class="meta-val">{{eventTime}}</strong>
+        </div>
+        <div>
+          <span class="meta-key">Venue</span>
+          <strong class="meta-val">{{venueName}}</strong>
+        </div>
+        <div>
+          <span class="meta-key">Dress Code</span>
+          <strong class="meta-val">{{dressCode}}</strong>
+        </div>
+      </div>
+
+      <p class="bday-note">{{hostNote}}</p>
+    </div>
+  </article>
+</div>

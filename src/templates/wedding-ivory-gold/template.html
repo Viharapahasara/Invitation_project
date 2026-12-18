@@ -1,0 +1,47 @@
+<!--
+  TEMPLATE: Ivory & Gold Wedding Suite
+  Placeholders supported:
+  {{kicker}}, {{coupleNames}}, {{eventDate}}, {{eventTime}},
+  {{venueName}}, {{venueAddress}}, {{storyMessage}}, {{coverPhoto}}
+-->
+<div class="invite-shell">
+  <div class="envelope-banner" id="envelopeBanner">
+    <p class="banner-kicker">{{kicker}}</p>
+    <h1 class="couple-title">{{coupleNames}}</h1>
+    <button type="button" class="open-btn" id="openInviteBtn">Open Invitation</button>
+  </div>
+
+  <main class="card-container" id="cardContainer">
+    <div class="hero-photo-wrap">
+      <img src="{{coverPhoto}}" alt="{{coupleNames}}" class="hero-photo" />
+    </div>
+
+    <div class="card-body">
+      <p class="kicker">{{kicker}}</p>
+      <h2 class="names">{{coupleNames}}</h2>
+      <div class="divider"></div>
+      <p class="story">{{storyMessage}}</p>
+
+      <div class="details-grid">
+        <div class="detail-box">
+          <span class="detail-label">Date</span>
+          <span class="detail-value">{{eventDate}}</span>
+        </div>
+        <div class="detail-box">
+          <span class="detail-label">Time</span>
+          <span class="detail-value">{{eventTime}}</span>
+        </div>
+      </div>
+
+      <div class="venue-block">
+        <span class="detail-label">Venue</span>
+        <p class="venue-name">{{venueName}}</p>
+        <p class="venue-address">{{venueAddress}}</p>
+      </div>
+
+      <div class="countdown-strip" id="countdownBox" data-date="{{eventDate}}">
+        <span id="countdownText">We look forward to celebrating with you</span>
+      </div>
+    </div>
+  </main>
+</div>
